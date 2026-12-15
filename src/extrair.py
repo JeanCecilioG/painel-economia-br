@@ -57,16 +57,20 @@ def salvar_json(dados, caminho):
     with open(caminho, "w", encoding="utf-8") as arquivo:
         json.dump(dados, arquivo, ensure_ascii=False, indent=2)
 
+def main():
+    series = {"selic": 432, "ipca": 433, "dolar": 1}
+    inicio = date(2015, 1, 1)
+    hoje = date.today()
 
-series = {"selic": 432, "ipca": 433, "dolar": 1}
-inicio = date(2015, 1, 1)
-hoje = date.today()
+    for nome, codigo in series.items():
+        print(f"{nome}:")
+        dados = buscar_historico(codigo, inicio, hoje)
+        repetidas = contar_repetidas(dados)
+        caminho = f"data/raw/{nome}.json"
+        salvar_json(dados, caminho)
+        print(f"{nome}: {len(dados)} registros, {repetidas} datas repetidas, salvo em {caminho}")
+        print()
 
-for nome, codigo in series.items():
-    print(f"{nome}:")
-    dados = buscar_historico(codigo, inicio, hoje)
-    repetidas = contar_repetidas(dados)
-    caminho = f"data/raw/{nome}.json"
-    salvar_json(dados, caminho)
-    print(f"{nome}: {len(dados)} registros, {repetidas} datas repetidas, salvo em {caminho}")
-    print()
+
+if __name__ == "__main__":
+    main()
