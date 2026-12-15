@@ -1,17 +1,12 @@
-import duckdb
+import pandas as pd
 import streamlit as st
 
 st.set_page_config(page_title="Painel da economia brasileira", layout="wide")
 
 
-@st.cache_data
+@st.cache_data(ttl=3600)
 def carregar_dados():
-    conexao = duckdb.connect("data/painel.duckdb", read_only=True)
-    tabela = conexao.execute(
-        "select * from fct_indicadores_mensais order by mes"
-    ).df()
-    conexao.close()
-    return tabela
+    return pd.read_csv("data/marts/indicadores_mensais.csv", parse_dates=["mes"])
 
 
 dados = carregar_dados()
