@@ -2,3 +2,5 @@ requests
 pandas
 duckdb
 pytest
+dbt-duckdb
+streamlit

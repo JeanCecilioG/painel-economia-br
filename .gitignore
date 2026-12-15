@@ -2,3 +2,6 @@
 __pycache__/
 data/raw/*.json
 data/*.duckdb
+dbt_painel/target/
+dbt_painel/logs/
+dbt_painel/.user.yml
