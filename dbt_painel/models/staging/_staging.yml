@@ -1,0 +1,32 @@
+version: 2
+
+models:
+  - name: stg_selic
+    columns:
+      - name: data
+        data_tests:
+          - not_null
+          - unique
+      - name: selic_aa
+        data_tests:
+          - not_null
+
+  - name: stg_ipca
+    columns:
+      - name: data
+        data_tests:
+          - not_null
+          - unique
+      - name: ipca_mes
+        data_tests:
+          - not_null
+
+  - name: stg_dolar
+    columns:
+      - name: data
+        data_tests:
+          - not_null
+          - unique
+      - name: dolar_venda
+        data_tests:
+          - not_null
