@@ -1,0 +1,11 @@
+name: painel
+version: "1.0.0"
+profile: painel
+model-paths: ["models"]
+
+models:
+  painel:
+    staging:
+      +materialized: view
+    marts:
+      +materialized: table
